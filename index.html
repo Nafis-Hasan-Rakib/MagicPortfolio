@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Md. Nafis Hasan Rakib | Cybersecurity & Network Engineer</title>
+    <meta name="description" content="Portfolio of Md. Nafis Hasan Rakib - Cybersecurity Engineer, Network Specialist, and Pentester specializing in Network Routing, OSPF, BGP, Active Directory & Web Security.">
+    
+    <!-- Self-Hosted Primary Font Preload -->
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    
+    <!-- Font Awesome Icons (Non-Render-Blocking) -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin></noscript>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=20261203_perf">
+    <link rel="stylesheet" href="glass-effect.css?v=20261202_refract">
+    <link rel="stylesheet" href="Lanyard.css">
+    <link rel="stylesheet" href="GlowCursor.css?v=20261128_hcaptcha">
+
+    <!-- Active Theme Overrides: Native 95% Scale (zoom-free for accurate fixed/popup coords) & 10% Acid Lime Accent -->
+    <style>
+        html {
+            font-size: 15.2px !important;
+            -webkit-text-size-adjust: 100% !important;
+        }
+
+        /* 10% Loud Accent: Acid Lime Satellite & Network State */
+        .network-satellite-node:hover .satellite-squircle,
+        .network-satellite-node.active-node .satellite-squircle,
+        .network-satellite-node.is-selected .satellite-squircle {
+            border-color: #d6ff3d !important;
+            background: rgba(18, 28, 6, 0.96) !important;
+            box-shadow: 0 0 22px rgba(214, 255, 61, 0.7), inset 0 0 10px rgba(214, 255, 61, 0.4) !important;
+        }
+        .network-satellite-node:hover .satellite-squircle i,
+        .network-satellite-node.active-node .satellite-squircle i,
+        .network-satellite-node.is-selected .satellite-squircle i,
+        .network-satellite-node:hover .satellite-label,
+        .network-satellite-node.active-node .satellite-label,
+        .network-satellite-node.is-selected .satellite-label {
+            color: #d6ff3d !important;
+            filter: drop-shadow(0 0 6px #d6ff3d) !important;
+            text-shadow: 0 0 8px rgba(214, 255, 61, 0.85) !important;
+        }
+        .spoke-track.highlight-spoke,
+        .spoke-beam-aura.highlight-spoke {
+            stroke: rgba(214, 255, 61, 0.75) !important;
+        }
+        .spoke-beam-body.highlight-spoke {
+            stroke: #d6ff3d !important;
+        }
+        .network-detail-hud.active-hud {
+            border-color: rgba(214, 255, 61, 0.6) !important;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 20px rgba(214, 255, 61, 0.25) !important;
+        }
+        .network-detail-hud.active-hud .hud-domain-badge i {
+            color: #d6ff3d !important;
+        }
+        .network-detail-hud.active-hud .hud-tag-item {
+            background: rgba(214, 255, 61, 0.12) !important;
+            border-color: rgba(214, 255, 61, 0.35) !important;
+            color: #ecfccb !important;
+        }
+        .network-detail-hud.active-hud .hud-badge-pill {
+            background: rgba(214, 255, 61, 0.15) !important;
+            border-color: rgba(214, 255, 61, 0.45) !important;
+            color: #ecfccb !important;
+        }
+        .hud-percent-pill {
+            color: #d6ff3d !important;
+            background: rgba(214, 255, 61, 0.12) !important;
+            border: 1px solid rgba(214, 255, 61, 0.4) !important;
+        }
+        .hud-progress-fill {
+            background: linear-gradient(90deg, #38bdf8, #d6ff3d) !important;
+            box-shadow: 0 0 10px rgba(214, 255, 61, 0.6) !important;
+        }
+
+        /* Certificate Action Buttons: Restored to Previous Cyan Theme (matching image 3) */
+        .cert-action .btn,
+        .cert-card .btn-outline {
+            background: transparent !important;
+            color: #00f0ff !important;
+            border: 1px solid #00f0ff !important;
+            font-weight: 600 !important;
+        }
+        .cert-action .btn:hover,
+        .cert-card .btn-outline:hover {
+            background: rgba(0, 240, 255, 0.12) !important;
+            color: #ffffff !important;
+            border-color: #00f0ff !important;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.4) !important;
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <!-- Vercel Web Analytics (Initialized post-load on production hosts) -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+</head>
+<body>
+
+    <!-- Liquid Glass Optical Refraction Filter Engine (Progressive SVG Backdrop Maps) -->
+    <svg id="liquidRefractSvg" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden" aria-hidden="true">
+        <defs>
+            <filter id="liquid-refract-nav" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="refractMapNav" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="liquid-refract-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="refractMapPill" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="liquid-refract-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="refractMapCard" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="liquid-refract-orb" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage id="refractMapOrb" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Cosmic Deep Space Atmosphere -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Starfield Particle Canvas -->
+    <canvas id="starfieldCanvas" class="particles-background"></canvas>
+
+    <!-- Animated Shooting Stars (Meteors) -->
+    <div class="meteor-background" aria-hidden="true">
+        <span class="meteor" style="--meteor-top: 12%; --meteor-left: -10%; --meteor-duration: 10s; --meteor-delay: -6s;"></span>
+        <span class="meteor" style="--meteor-top: 28%; --meteor-left: 4%; --meteor-duration: 12s; --meteor-delay: -10s;"></span>
+        <span class="meteor" style="--meteor-top: -14%; --meteor-left: 54%; --meteor-duration: 10s; --meteor-delay: -2s;"></span>
+        <span class="meteor" style="--meteor-top: -6%; --meteor-left: 78%; --meteor-duration: 12s; --meteor-delay: -7s;"></span>
+        <span class="meteor" style="--meteor-top: 8%; --meteor-left: 18%; --meteor-duration: 11s; --meteor-delay: -5s;"></span>
+        <span class="meteor" style="--meteor-top: 22%; --meteor-left: -8%; --meteor-duration: 9s; --meteor-delay: -8s;"></span>
+        <span class="meteor" style="--meteor-top: -10%; --meteor-left: 92%; --meteor-duration: 13s; --meteor-delay: -11s;"></span>
+        <span class="meteor" style="--meteor-top: 36%; --meteor-left: -12%; --meteor-duration: 11s; --meteor-delay: -4s;"></span>
+        <span class="meteor" style="--meteor-top: -18%; --meteor-left: 43%; --meteor-duration: 8s; --meteor-delay: -6s;"></span>
+        <span class="meteor" style="--meteor-top: 4%; --meteor-left: 3%; --meteor-duration: 12s; --meteor-delay: -1s;"></span>
+        <span class="meteor" style="--meteor-top: 16%; --meteor-left: 30%; --meteor-duration: 10s; --meteor-delay: -9s;"></span>
+        <span class="meteor" style="--meteor-top: 30%; --meteor-left: -6%; --meteor-duration: 13s; --meteor-delay: -12s;"></span>
+        <span class="meteor" style="--meteor-top: -5%; --meteor-left: 65%; --meteor-duration: 9s; --meteor-delay: -4s;"></span>
+    </div>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#main" class="brand">
+                <span class="brand-prefix">&gt;_</span>Nafis<span class="brand-highlight">PhantomX</span>
+            </a>
+            
+            <nav class="navigation" id="primaryNav" aria-label="Primary">
+                <span class="nav-pill nav-pill--hover" id="navHoverPill" aria-hidden="true"></span>
+                <span class="nav-pill nav-pill--active" id="navActivePill" aria-hidden="true"></span>
+                <a href="#main" class="nav-link active" aria-current="location">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#credentials" class="nav-link">Credentials</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="assets/Resume of Nafis Hasan Rakib.pdf" target="_blank" class="btn btn-outline btn-sm">
+                    <i class="fas fa-file-pdf"></i> Resume
+                </a>
+                <button class="mobile-toggle" aria-label="Toggle Mobile Menu" aria-expanded="false" aria-controls="mobileDrawer" id="mobileToggle">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" inert>
+        <div class="drawer-header">
+            <span class="brand-title">&gt;_ NafisPhantomX</span>
+            <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#main" class="drawer-link">Home</a>
+            <a href="#about" class="drawer-link">About</a>
+            <a href="#skills" class="drawer-link">Skills</a>
+            <a href="#services" class="drawer-link">Services</a>
+            <a href="#experience" class="drawer-link">Experience</a>
+            <a href="#projects" class="drawer-link">Projects</a>
+            <a href="#credentials" class="drawer-link">Credentials</a>
+            <a href="#contact" class="drawer-link">Contact</a>
+            <a href="assets/Resume of Nafis Hasan Rakib.pdf" target="_blank" class="btn btn-primary mt-4">
+                <i class="fas fa-file-pdf"></i> Download Resume
+            </a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="main">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span> Available for Cyber & Network Security Roles
+                </div>
+                
+                <h1 class="hero-title">
+                    Hello, I'm <br>
+                    <span class="gradient-text">Md. Nafis Hasan Rakib</span>
+                </h1>
+                
+                <div class="typing-container">
+                    <span class="typing-prefix">&gt; </span>
+                    <span class="typing-text" id="typingText"></span>
+                    <span class="cursor">|</span>
+                </div>
+
+                <p class="hero-description">
+                    Dedicated Cybersecurity & Network Specialist with strong expertise in Network Routing & Switching (OSPF, BGP, VLANs, Subnetting), Active Directory Pentesting, Wireshark Packet Analysis, and OWASP Vulnerability Hunting. Protecting and architecting secure digital infrastructure through offensive testing and defensive engineering.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
+                    </a>
+                    <a href="assets/Resume of Nafis Hasan Rakib.pdf" target="_blank" class="btn btn-glass">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/Nafis-Hasan-Rakib" target="_blank" aria-label="GitHub" class="social-icon">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/md-nafis-hasan-rakib/" target="_blank" aria-label="LinkedIn" class="social-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.facebook.com/NafisPhantomX/" target="_blank" aria-label="Facebook" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="mailto:pentester.nafishasan@gmail.com" aria-label="Email" class="social-icon">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Visual: 3D Interactive Hanging Lanyard ID Badge -->
+            <div class="hero-visual lanyard-column">
+                <div class="lanyard lanyard-wrapper" id="lanyardWrapper">
+                    <canvas class="lanyard-canvas" id="lanyardCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="container mt-6">
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="8">0</div>
+                    <div class="stat-label">Security & Network Certifications</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="10" data-suffix="+">0</div>
+                    <div class="stat-label">Network Protocols & Architectures</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="100" data-suffix="+">0</div>
+                    <div class="stat-label">TryHackMe & Cisco Lab Scenarios</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="100" data-suffix="%">0</div>
+                    <div class="stat-label">Ethical Hacking & Uptime Focus</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// DISCOVER MY BACKGROUND</span>
+                <h2 class="section-title">About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="about-showcase">
+                <!-- Left Column: Stylized Name & Primary CTA -->
+                <div class="about-col about-col-left">
+                    <span class="about-greeting">Hi, I'm</span>
+                    <h3 class="about-name">Md. Nafis<br><span class="text-gradient">Hasan Rakib</span></h3>
+                    <div class="about-cta-wrapper">
+                        <a href="#contact" class="btn btn-primary about-btn-contact">
+                            <i class="fas fa-file-lines"></i> Contact me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Column: Halftone Reveal WebGL2 Interactive Portrait -->
+                <div class="about-portrait-stage" id="aboutPortraitStage">
+                    <div class="about-portrait-glow"></div>
+                    <canvas id="aboutHalftoneCanvas"></canvas>
+                </div>
+
+                <!-- Right Column: Biography & Secondary CTA -->
+                <div class="about-col about-col-right">
+                    <p class="about-text">
+                        I'm a <strong>Cybersecurity Specialist & Network Infrastructure Engineer</strong> focused on developing resilient digital environments that are both robust and battle-tested. I enjoy combining offensive penetration testing, defensive engineering, and modern technology to safeguard mission-critical systems.
+                    </p>
+                    <p class="about-text">
+                        With Cisco enterprise routing (OSPF, BGP, VLANs), Active Directory auditing, and modern web application security, I turn complex network challenges into fortified, high-uptime digital solutions.
+                    </p>
+                    <div class="about-cta-wrapper">
+                        <a href="#credentials" class="btn btn-outline about-btn-view">
+                            <i class="fas fa-code"></i> View Credentials <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// TECHNICAL CAPABILITIES</span>
+                <h2 class="section-title">Skills & Expertise</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Skill Progress Bars Card -->
+                <div class="glass-card skills-bars-card">
+                    <div class="skills-card-header">
+                        <h3 class="card-heading"><i class="fas fa-chart-line"></i> Core Competencies</h3>
+                    </div>
+                    
+                    <div class="skills-bars-list">
+                        <!-- Node 0: Networking & Security (80%) -->
+                        <div class="skill-bar-wrapper" data-node="0" tabindex="0" role="button" aria-label="Networking & Security: 80%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-network-wired skill-icon"></i> Networking &amp; Security</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 1: Cybersecurity & Penetration Testing (70%) -->
+                        <div class="skill-bar-wrapper" data-node="1" tabindex="0" role="button" aria-label="Cybersecurity & Penetration Testing: 70%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-user-secret skill-icon"></i> Cybersecurity &amp; Pentesting</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 2: Web Application Security (69%) -->
+                        <div class="skill-bar-wrapper" data-node="2" tabindex="0" role="button" aria-label="Web Application Security: 69%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-globe skill-icon"></i> Web App Security</span>
+                                <span class="skill-percent">69%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 69%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 3: Operating Systems & Active Directory (68%) -->
+                        <div class="skill-bar-wrapper" data-node="3" tabindex="0" role="button" aria-label="Operating Systems & Active Directory: 68%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-server skill-icon"></i> OS &amp; Active Directory</span>
+                                <span class="skill-percent">68%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 68%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 4: Scripting & Security Tools (65%) -->
+                        <div class="skill-bar-wrapper" data-node="4" tabindex="0" role="button" aria-label="Scripting & Security Tools: 65%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-terminal skill-icon"></i> Scripting &amp; Tools</span>
+                                <span class="skill-percent">65%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 5: Troubleshooting & Diagnostics (89%) -->
+                        <div class="skill-bar-wrapper" data-node="5" tabindex="0" role="button" aria-label="Troubleshooting & Diagnostics: 89%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-wrench skill-icon"></i> Troubleshooting</span>
+                                <span class="skill-percent">89%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 89%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 6: Linux & Virtualization (84%) -->
+                        <div class="skill-bar-wrapper" data-node="6" tabindex="0" role="button" aria-label="Linux & Virtualization: 84%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-linux skill-icon"></i> Linux &amp; Virtualization</span>
+                                <span class="skill-percent">84%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 84%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node 7: IT Support & Hardware (90%) -->
+                        <div class="skill-bar-wrapper" data-node="7" tabindex="0" role="button" aria-label="IT Support & Hardware: 90%">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-desktop skill-icon"></i> IT Support &amp; Hardware</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Technical Domain Network Card -->
+                <div class="glass-card skills-network-card">
+                    <div class="network-card-header">
+                        <h3 class="card-heading"><i class="fas fa-circle-nodes"></i> Technical Domain Network</h3>
+                    </div>
+
+                    <!-- Radial Graph Stage -->
+                    <div class="radial-network-stage" id="radialNetworkStage">
+                        <!-- SVG Connecting Beams & Spoke Layer -->
+                        <svg class="radial-network-svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+                            <defs>
+                                <!-- Ambient Center Glow - Blueish at rest, shifts with matrix -->
+                                <radialGradient id="hubGlowGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45" />
+                                    <stop offset="60%" stop-color="#0284c7" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+                                </radialGradient>
+                                <!-- Spoke Pulse Radial Gradient in userSpaceOnUse:
+                                     Center (r=0) is vibrant light pink, outer node (r=175) is electric cyan!
+                                     100% visible on vertical (IT, Tools), horizontal (Net Sec, Web App), and diagonal spokes! -->
+                                <radialGradient id="spokeRadialGrad" cx="250" cy="250" r="215" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#d6ff3d" stop-opacity="1" />
+                                    <stop offset="28%" stop-color="#a3e635" stop-opacity="0.95" />
+                                    <stop offset="68%" stop-color="#38bdf8" stop-opacity="0.95" />
+                                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9" />
+                                </radialGradient>
+
+                                <!-- 3D Shaded Plasma Sphere Gradient (Cyan Phase) -->
+                                <radialGradient id="orbGradCyan" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="25%" stop-color="#a5f3fc" />
+                                    <stop offset="55%" stop-color="#38bdf8" />
+                                    <stop offset="85%" stop-color="#0284c7" />
+                                    <stop offset="100%" stop-color="#082f49" />
+                                </radialGradient>
+                                
+                                <!-- 3D Shaded Plasma Sphere Gradient (Acid Lime Phase) -->
+                                <radialGradient id="orbGradPink" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="25%" stop-color="#ecfccb" />
+                                    <stop offset="55%" stop-color="#d6ff3d" />
+                                    <stop offset="85%" stop-color="#84cc16" />
+                                    <stop offset="100%" stop-color="#365314" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Ambient Orbit Rings -->
+                            <circle cx="250" cy="250" r="210" class="network-orbit-ring ring-outer" />
+                            <circle cx="250" cy="250" r="130" class="network-orbit-ring ring-mid" />
+                            <circle cx="250" cy="250" r="85" fill="url(#hubGlowGrad)" class="network-center-glow-circle" />
+
+                            <!-- 8 Connecting S-Curve Ribbon Tracks (3D Black Ribbon) -->
+                            <g class="spoke-tracks-layer">
+                                <path d="M 250,40 C 298,110 202,180 250,250" class="spoke-track" data-spoke="0" />
+                                <path d="M 398.5,101.5 C 382.9,184.9 265.6,166.6 250,250" class="spoke-track" data-spoke="1" />
+                                <path d="M 460,250 C 390,298 320,202 250,250" class="spoke-track" data-spoke="2" />
+                                <path d="M 398.5,398.5 C 315.1,382.9 333.4,265.6 250,250" class="spoke-track" data-spoke="3" />
+                                <path d="M 250,460 C 202,390 298,320 250,250" class="spoke-track" data-spoke="4" />
+                                <path d="M 101.5,398.5 C 117.1,315.1 234.4,333.4 250,250" class="spoke-track" data-spoke="5" />
+                                <path d="M 40,250 C 110,202 180,298 250,250" class="spoke-track" data-spoke="6" />
+                                <path d="M 101.5,101.5 C 184.9,117.1 166.6,234.4 250,250" class="spoke-track" data-spoke="7" />
+                            </g>
+
+                            <!-- 3D Multi-Layer Volumetric Laser Tubes (Aura + Body + Hot Specular Core) -->
+                            <g class="spoke-beams-layer">
+                                <path d="M 250,40 C 298,110 202,180 250,250" class="spoke-beam-aura beam-aura-0" data-spoke="0" />
+                                <path d="M 250,40 C 298,110 202,180 250,250" class="spoke-beam-body beam-body-0" data-spoke="0" />
+                                <path d="M 250,40 C 298,110 202,180 250,250" class="spoke-beam-core beam-core-0" data-spoke="0" />
+
+                                <path d="M 398.5,101.5 C 382.9,184.9 265.6,166.6 250,250" class="spoke-beam-aura beam-aura-1" data-spoke="1" />
+                                <path d="M 398.5,101.5 C 382.9,184.9 265.6,166.6 250,250" class="spoke-beam-body beam-body-1" data-spoke="1" />
+                                <path d="M 398.5,101.5 C 382.9,184.9 265.6,166.6 250,250" class="spoke-beam-core beam-core-1" data-spoke="1" />
+
+                                <path d="M 460,250 C 390,298 320,202 250,250" class="spoke-beam-aura beam-aura-2" data-spoke="2" />
+                                <path d="M 460,250 C 390,298 320,202 250,250" class="spoke-beam-body beam-body-2" data-spoke="2" />
+                                <path d="M 460,250 C 390,298 320,202 250,250" class="spoke-beam-core beam-core-2" data-spoke="2" />
+
+                                <path d="M 398.5,398.5 C 315.1,382.9 333.4,265.6 250,250" class="spoke-beam-aura beam-aura-3" data-spoke="3" />
+                                <path d="M 398.5,398.5 C 315.1,382.9 333.4,265.6 250,250" class="spoke-beam-body beam-body-3" data-spoke="3" />
+                                <path d="M 398.5,398.5 C 315.1,382.9 333.4,265.6 250,250" class="spoke-beam-core beam-core-3" data-spoke="3" />
+
+                                <path d="M 250,460 C 202,390 298,320 250,250" class="spoke-beam-aura beam-aura-4" data-spoke="4" />
+                                <path d="M 250,460 C 202,390 298,320 250,250" class="spoke-beam-body beam-body-4" data-spoke="4" />
+                                <path d="M 250,460 C 202,390 298,320 250,250" class="spoke-beam-core beam-core-4" data-spoke="4" />
+
+                                <path d="M 101.5,398.5 C 117.1,315.1 234.4,333.4 250,250" class="spoke-beam-aura beam-aura-5" data-spoke="5" />
+                                <path d="M 101.5,398.5 C 117.1,315.1 234.4,333.4 250,250" class="spoke-beam-body beam-body-5" data-spoke="5" />
+                                <path d="M 101.5,398.5 C 117.1,315.1 234.4,333.4 250,250" class="spoke-beam-core beam-core-5" data-spoke="5" />
+
+                                <path d="M 40,250 C 110,202 180,298 250,250" class="spoke-beam-aura beam-aura-6" data-spoke="6" />
+                                <path d="M 40,250 C 110,202 180,298 250,250" class="spoke-beam-body beam-body-6" data-spoke="6" />
+                                <path d="M 40,250 C 110,202 180,298 250,250" class="spoke-beam-core beam-core-6" data-spoke="6" />
+
+                                <path d="M 101.5,101.5 C 184.9,117.1 166.6,234.4 250,250" class="spoke-beam-aura beam-aura-7" data-spoke="7" />
+                                <path d="M 101.5,101.5 C 184.9,117.1 166.6,234.4 250,250" class="spoke-beam-body beam-body-7" data-spoke="7" />
+                                <path d="M 101.5,101.5 C 184.9,117.1 166.6,234.4 250,250" class="spoke-beam-core beam-core-7" data-spoke="7" />
+                            </g>
+
+                            <!-- 3D Shaded Plasma Orbs & Trailing Sparks -->
+                            <g class="spoke-orbs-layer">
+                                <g class="spoke-orb orb-0" data-spoke="0">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-0-0" r="2.4" />
+                                <circle class="spoke-spark spark-0-1" r="1.6" />
+
+                                <g class="spoke-orb orb-1" data-spoke="1">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-1-0" r="2.4" />
+                                <circle class="spoke-spark spark-1-1" r="1.6" />
+
+                                <g class="spoke-orb orb-2" data-spoke="2">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-2-0" r="2.4" />
+                                <circle class="spoke-spark spark-2-1" r="1.6" />
+
+                                <g class="spoke-orb orb-3" data-spoke="3">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-3-0" r="2.4" />
+                                <circle class="spoke-spark spark-3-1" r="1.6" />
+
+                                <g class="spoke-orb orb-4" data-spoke="4">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-4-0" r="2.4" />
+                                <circle class="spoke-spark spark-4-1" r="1.6" />
+
+                                <g class="spoke-orb orb-5" data-spoke="5">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-5-0" r="2.4" />
+                                <circle class="spoke-spark spark-5-1" r="1.6" />
+
+                                <g class="spoke-orb orb-6" data-spoke="6">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-6-0" r="2.4" />
+                                <circle class="spoke-spark spark-6-1" r="1.6" />
+
+                                <g class="spoke-orb orb-7" data-spoke="7">
+                                    <ellipse class="orb-shadow" cx="2" cy="3" rx="7" ry="3.5" fill="rgba(0,0,0,0.75)" />
+                                    <circle class="orb-halo" cx="0" cy="0" r="9" fill="rgba(0, 240, 255, 0.4)" />
+                                    <circle class="orb-sphere" cx="0" cy="0" r="5.5" fill="url(#orbGradCyan)" />
+                                    <circle class="orb-glint" cx="-1.6" cy="-1.6" r="1.6" fill="#ffffff" opacity="0.95" />
+                                </g>
+                                <circle class="spoke-spark spark-7-0" r="2.4" />
+                                <circle class="spoke-spark spark-7-1" r="1.6" />
+                            </g>
+                        </svg>
+
+                        <!-- Central Hub Node -->
+                        <div class="network-center-hub" id="networkHub">
+                            <div class="hub-squircle">
+                                <i class="fas fa-shield-halved hub-main-icon"></i>
+                            </div>
+                            <div class="hub-text-container">
+                                <span class="hub-title">NAFIS // CORE</span>
+                                <span class="hub-tag">Security Matrix</span>
+                            </div>
+                        </div>
+
+                        <!-- 8 Outer Satellite Nodes -->
+                        <!-- Node 0: Networking & Security (TOP // 12 O'Clock) -->
+                        <div class="network-satellite-node node-pos-0" data-node="0"
+                             data-title="Networking &amp; Security"
+                             data-icon="fa-network-wired"
+                             data-percent="80"
+                             data-badge="CNSP &amp; MikroTik Track"
+                             data-desc="Hands-on enterprise networking on physical Cisco routers and switches alongside MikroTik RouterOS. Proficient in OSPF (single &amp; multi-area), BGP, EIGRP, STP, VLANs, extended ACLs, Port Security, NAT, and MikroTik certified tracks (MTCNA, MTCRE, MTCSE) covering policy routing, QoS queues, and RouterOS firewall hardening."
+                             data-tags="Physical Cisco Hardware, MikroTik RouterOS, MTCNA / MTCRE / MTCSE, OSPF Multi-Area, BGP &amp; EIGRP, VLANs &amp; Inter-VLAN, STP &amp; Port Security, Extended ACLs &amp; NAT">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <span class="satellite-label">Networking &amp; Security</span>
+                        </div>
+
+                        <!-- Node 1: Cybersecurity & Pentesting (Top-Right // 1:30) -->
+                        <div class="network-satellite-node node-pos-1" data-node="1"
+                             data-title="Cybersecurity &amp; Penetration Testing"
+                             data-icon="fa-user-secret"
+                             data-percent="70"
+                             data-badge="EHP ISO 27001 Track"
+                             data-desc="End-to-end offensive security methodology executed in Byte Capsule cyber labs: structured Information Gathering &amp; Reconnaissance, deep service Enumeration, precision Exploitation (Metasploit, PrivEsc), Maintaining Access, and comprehensive vulnerability Reporting with remediation roadmaps."
+                             data-tags="Information Gathering &amp; Recon, Service Enumeration, Exploitation &amp; PrivEsc, Maintaining Access, Vulnerability Reporting, Metasploit Framework, Kerberos &amp; SMB Attacks">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <span class="satellite-label">Cybersecurity &amp; Pentesting</span>
+                        </div>
+
+                        <!-- Node 2: Web App Security (Right // 3 O'Clock) -->
+                        <div class="network-satellite-node node-pos-2" data-node="2"
+                             data-title="Web Application Security"
+                             data-icon="fa-globe"
+                             data-percent="69"
+                             data-badge="OWASP Top 10"
+                             data-desc="Systematic assessment of web applications focusing on OWASP Top 10 vulnerabilities. Skilled in traffic interception and manipulation with Burp Suite, SQL Injection exploitation via SQLmap, Cross-Site Scripting (XSS), input validation bypass, and API endpoint security testing."
+                             data-tags="OWASP Top 10, Burp Suite Professional, SQL Injection (SQLmap), Cross-Site Scripting (XSS), Input Validation Bypass, API Security Auditing">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <span class="satellite-label">Web App Security</span>
+                        </div>
+
+                        <!-- Node 3: OS & Active Directory (Bottom-Right // 4:30) -->
+                        <div class="network-satellite-node node-pos-3" data-node="3"
+                             data-title="Operating Systems &amp; Active Directory"
+                             data-icon="fa-server"
+                             data-percent="68"
+                             data-badge="Enterprise AD"
+                             data-desc="Windows Server 2016 domain infrastructure administration and attack path analysis. Experience configuring Domain Controllers, Group Policy Objects (GPO), user access rights, Kerberos and NTLM authentication protocols, and securing domain resources."
+                             data-tags="Active Directory, Windows Server 2016, Group Policy Objects (GPO), Domain Controller Setup, Kerberos &amp; NTLM, OU &amp; Access Management">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <span class="satellite-label">OS &amp; Active Directory</span>
+                        </div>
+
+                        <!-- Node 4: Scripting & Tools (Bottom // 6 O'Clock) -->
+                        <div class="network-satellite-node node-pos-4" data-node="4"
+                             data-title="Scripting &amp; Tools"
+                             data-icon="fa-terminal"
+                             data-percent="65"
+                             data-badge="Java OOP &amp; Python"
+                             data-desc="Core programming in Java alongside automation scripting in Python and Bash. Developing custom network utilities, automating repetitive Nmap scans, parsing Wireshark packet captures, and creating shell scripts for system administration."
+                             data-tags="Java (Core &amp; OOP), Python (Scripting &amp; Automation), Bash Shell Scripting, Nmap Scripting Engine, Custom Security Tooling, Log Parsing">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-terminal"></i>
+                            </div>
+                            <span class="satellite-label">Scripting &amp; Tools</span>
+                        </div>
+
+                        <!-- Node 5: Troubleshooting (Bottom-Left // 7:30) -->
+                        <div class="network-satellite-node node-pos-5" data-node="5"
+                             data-title="Troubleshooting"
+                             data-icon="fa-wrench"
+                             data-percent="89"
+                             data-badge="Root Cause Forensics"
+                             data-desc="Methodical troubleshooting across OSI Layers 1 through 7. Expert in Wireshark deep-packet analysis, diagnosing routing loops, resolving IP conflicts, cable continuity testing, system crash analysis, and hardware fault isolation."
+                             data-tags="Wireshark Deep-Packet Analysis, Root-Cause Diagnostics, Packet Drop Forensics, Hardware Crash Triage, Cable &amp; Continuity Testing, Protocol Debugging">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <span class="satellite-label">Troubleshooting</span>
+                        </div>
+
+                        <!-- Node 6: Linux & Virtualization (Left // 9 O'Clock) -->
+                        <div class="network-satellite-node node-pos-6" data-node="6"
+                             data-title="Linux &amp; Virtualization"
+                             data-icon="fab fa-linux"
+                             data-percent="84"
+                             data-badge="Linux Server &amp; Ranges"
+                             data-desc="Linux Server administration, command-line operations, and virtualization engineering. Deploying secure virtual testing environments using Kali Linux, Linux Server, VMware Workstation, and VirtualBox to simulate real-world cyber attack and defense scenarios."
+                             data-tags="Linux Server Administration, Kali Linux Tooling, VMware Workstation, VirtualBox Ranges, Server Hardening, Virtual Cyber Labs">
+                            <div class="satellite-squircle">
+                                <i class="fab fa-linux"></i>
+                            </div>
+                            <span class="satellite-label">Linux &amp; Virtualization</span>
+                        </div>
+
+                        <!-- Node 7: IT Support & Hardware (Top-Left // 10:30) -->
+                        <div class="network-satellite-node node-pos-7" data-node="7"
+                             data-title="IT Support &amp; Hardware"
+                             data-icon="fa-desktop"
+                             data-percent="90"
+                             data-badge="NSDA Level-3 &amp; Level-4"
+                             data-desc="Certified IT Support specialist with expertise in custom PC assembly/disassembly, component diagnostics, Windows OS installation, backup &amp; disaster recovery, RJ45 Ethernet cable termination, SOHO file/printer sharing, and MS Office (Word, Excel, PowerPoint)."
+                             data-tags="PC Assembly &amp; Disassembly, Windows Install &amp; Recovery, RJ45 Cable Crimping/Cutting, File &amp; Printer Sharing, MS Office (Word/Excel/PPT), Hardware Diagnostics, NSDA Level-3 &amp; Level-4">
+                            <div class="satellite-squircle">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <span class="satellite-label">IT Support &amp; Hardware</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Node Detail Readout HUD -->
+                    <div class="network-detail-hud" id="networkDetailHud">
+                        <div class="hud-header">
+                            <div class="hud-domain-badge">
+                                <i class="fas fa-crosshairs" id="hudIcon"></i>
+                                <span class="hud-domain-title" id="hudTitle">Interactive Cyber Hub</span>
+                            </div>
+                            <div class="hud-meta-pills">
+                                <span class="hud-badge-pill" id="hudBadge">8 Domains</span>
+                                <span class="hud-percent-pill" id="hudPercent" style="display: none;">80%</span>
+                                <span class="hud-status-indicator" id="hudStatus"><span class="pulse-dot-small"></span> <span id="hudStatusText">ACTIVE</span></span>
+                            </div>
+                        </div>
+                        <div class="hud-progress-bar" id="hudProgressBar" style="display: none;">
+                            <div class="hud-progress-fill" id="hudProgressFill" style="width: 0%;"></div>
+                        </div>
+                        <p class="hud-desc" id="hudDesc">
+                            Click or hover any node or competency to inspect deep technical capabilities, tools, and operational workflows.
+                        </p>
+                        <div class="hud-tags" id="hudTags">
+                            <span class="hud-tag-item">8 Operational Nodes</span>
+                            <span class="hud-tag-item">Bi-Directional Sync</span>
+                            <span class="hud-tag-item">Full Stack Security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// WHAT I PROVIDE</span>
+                <h2 class="section-title">Cybersecurity & Networking Services</h2>
+                <div class="section-divider"></div>
+                <p class="section-intro">Designing robust network perimeters and protecting digital assets with structured penetration testing methodologies.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card glass-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="service-title">Penetration Testing & Red Teaming</h3>
+                    <p class="service-desc">
+                        Simulating real-world cyberattacks on web applications, internal enterprise networks, and Active Directory environments to detect vulnerabilities before malicious actors do.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Web App Pentesting (OWASP Top 10)</li>
+                        <li><i class="fas fa-check"></i> Active Directory Attack Paths</li>
+                        <li><i class="fas fa-check"></i> Remediation Guidance & Executive Reports</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card glass-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="service-title">Network Architecture & Security Hardening</h3>
+                    <p class="service-desc">
+                        Configuring enterprise routing, VLAN segmentation, subnet architecture, Access Control Lists (ACLs), and firewall rules for high availability and zero-trust security.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Routing Protocols (OSPF, BGP, Static, RIP)</li>
+                        <li><i class="fas fa-check"></i> VLAN Segmentation & Inter-VLAN Routing</li>
+                        <li><i class="fas fa-check"></i> Access Control Lists (ACL) & Firewall Policies</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card glass-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="service-title">Vulnerability Assessment & Packet Auditing</h3>
+                    <p class="service-desc">
+                        Proactive scanning and deep packet analysis using Wireshark and Nmap to uncover suspicious network traffic, open vulnerabilities, and protocol misconfigurations.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Deep Packet Inspection & Traffic Analysis</li>
+                        <li><i class="fas fa-check"></i> Port Scanning & Asset Discovery</li>
+                        <li><i class="fas fa-check"></i> ISO 27001 Security Audit Practices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// CAREER TRACK</span>
+                <h2 class="section-title">Work Experience</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item glass-card">
+                    <div class="timeline-badge"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="role-title">Internship: Jr. Pentester Trainee</h3>
+                                <div class="company-name"><i class="fas fa-building"></i> Byte Capsule</div>
+                            </div>
+                            <span class="timeline-date"><i class="far fa-calendar-alt"></i> April 2025 - May 2025</span>
+                        </div>
+                        <p class="timeline-desc">
+                            Trained in real-world security assessments, vulnerability scanning methodologies, cloud security fundamentals, and ISO 27001 audit frameworks.
+                        </p>
+                        <div class="timeline-tags">
+                            <span>Bug Hunting Methodologies</span>
+                            <span>Vulnerability Scanning</span>
+                            <span>ISO 27001 Audit</span>
+                            <span>Cloud Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item glass-card">
+                    <div class="timeline-badge"><i class="fas fa-laptop-code"></i></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="role-title">Freelance Cyber & Network Services</h3>
+                                <div class="company-name"><i class="fas fa-globe"></i> Fiverr Freelance</div>
+                            </div>
+                            <span class="timeline-date"><i class="far fa-calendar-alt"></i> 2025 - Present</span>
+                        </div>
+                        <p class="timeline-desc">
+                            Delivering custom ethical hacking services, network configuration assistance, website security assessments, and penetration testing reports for global clients.
+                        </p>
+                        <div class="timeline-tags">
+                            <span>Vulnerability Assessments</span>
+                            <span>Network Troubleshooting</span>
+                            <span>Penetration Testing</span>
+                            <span>Security Consulting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Infrastructure Labs Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// NETWORK ENGINEERING LABS</span>
+                <h2 class="section-title">Featured Projects &amp; Roadmap</h2>
+                <div class="section-divider"></div>
+                <p class="section-intro">Hands-on enterprise network simulations, routing architectures, and security hardening labs built across Cisco Packet Tracer and MikroTik RouterOS.</p>
+            </div>
+
+            <!-- Featured Project 01: Enterprise Hotel Network Infrastructure -->
+            <article class="project-featured glass-card">
+                <div class="project-featured-media">
+                    <button type="button" class="topology-preview-btn" id="openProjectModalBtn" aria-label="Open Enterprise Hotel Network topology and IP matrix">
+                        <img src="assets/hotel-topology.webp" alt="Enterprise Hotel Network Infrastructure multi-floor topology diagram in Cisco Packet Tracer" width="1024" height="526" loading="lazy" decoding="async">
+                        <span class="topology-zoom-hint"><i class="fas fa-expand"></i> Inspect Full Topology &amp; Matrices</span>
+                    </button>
+                    <div class="topology-metrics">
+                        <span class="metric-chip"><strong>7</strong> Cisco Routers</span>
+                        <span class="metric-chip"><strong>17</strong> L2 Switches</span>
+                        <span class="metric-chip"><strong>16</strong> IP Phones</span>
+                        <span class="metric-chip"><strong>100+</strong> Endpoints</span>
+                    </div>
+                </div>
+
+                <div class="project-featured-body">
+                    <div class="project-meta-row">
+                        <span class="project-index">PROJECT 01</span>
+                        <span class="project-status status-completed"><i class="fas fa-check-circle"></i> Completed</span>
+                    </div>
+                    <h3 class="project-title">Enterprise Hotel Network Infrastructure &amp; Multi-Floor VoIP</h3>
+                    <p class="project-desc">
+                        Multi-tier converged enterprise topology built on Cisco Packet Tracer supporting 100+ endpoints across 4 physical hotel floors, a 24/7 Security Operations Station, and a centralized Server Farm. Driven by a redundant partial-mesh OSPF Area 0 WAN backbone (<code>COREBACKBONE</code> + <code>/30</code> serial links), CME VoIP telephony (<code>1xx</code>–<code>6xx</code>), IoT surveillance, and Extended ACL traffic isolation.
+                    </p>
+                    <ul class="project-highlights">
+                        <li><i class="fas fa-check"></i> Dynamic OSPF Area 0 WAN across 10 point-to-point <code>/30</code> serial &amp; FastEthernet interconnects</li>
+                        <li><i class="fas fa-check"></i> Multi-router Cisco CME VoIP (SCCP / G.711) inter-floor calling across 6 zones</li>
+                        <li><i class="fas fa-check"></i> Extended ACL isolation blocking guest Wi-Fi (<code>192.168.13/31/41.0</code>) from Server Farm &amp; CCTV feeds</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Cisco Packet Tracer</span>
+                        <span>OSPF Area 0</span>
+                        <span>Cisco CME VoIP</span>
+                        <span>802.1Q VLANs</span>
+                        <span>Extended ACLs</span>
+                        <span>DHCP &amp; IoT</span>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="openProjectDetailsBtn">
+                            <i class="fas fa-diagram-project"></i> Architecture &amp; IP Matrix
+                        </button>
+                        <a href="https://github.com/Nafis-Hasan-Rakib?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fab fa-github"></i> GitHub PoC
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projects 02 - 05 Grid -->
+            <div class="projects-grid">
+                <!-- Project 02 -->
+                <article class="project-card glass-card">
+                    <div class="project-meta-row">
+                        <span class="project-index">PROJECT 02</span>
+                        <span class="project-status status-progress"><span class="status-pulse"></span> In Progress</span>
+                    </div>
+                    <h3 class="project-card-title">ISP Network Infrastructure (ISP-NET-002)</h3>
+                    <p class="project-card-desc">
+                        Designing a scalable multi-tier service provider core, distribution, and subscriber access simulation featuring OSPF backbone routing, BGP peering, CGNAT/NAT edge policies, PPPoE subscriber pools, and MikroTik QoS bandwidth shaping.
+                    </p>
+                    <div class="project-tags">
+                        <span>ISP Core Routing</span>
+                        <span>OSPF &amp; BGP</span>
+                        <span>MikroTik RouterOS</span>
+                        <span>PPPoE &amp; QoS</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <span class="project-note"><i class="fas fa-hammer"></i> Active lab — PoC documentation in progress</span>
+                    </div>
+                </article>
+
+                <!-- Project 03 -->
+                <article class="project-card glass-card">
+                    <div class="project-meta-row">
+                        <span class="project-index">PROJECT 03</span>
+                        <span class="project-status status-planned"><i class="far fa-clock"></i> Planned</span>
+                    </div>
+                    <h3 class="project-card-title">Data Center Network Infrastructure</h3>
+                    <p class="project-card-desc">
+                        High-availability Spine-Leaf Data Center simulation incorporating FHRP gateway redundancy (HSRP/VRRP), VLAN &amp; VRF tenant segmentation, DMZ perimeter defense, and centralized server farm telemetry.
+                    </p>
+                    <div class="project-tags">
+                        <span>Spine-Leaf Architecture</span>
+                        <span>HSRP / VRRP</span>
+                        <span>VLAN &amp; VRF</span>
+                        <span>DMZ Security</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <span class="project-note"><i class="fas fa-compass-drafting"></i> Architecture specification queued</span>
+                    </div>
+                </article>
+
+                <!-- Project 04 -->
+                <article class="project-card glass-card">
+                    <div class="project-meta-row">
+                        <span class="project-index">PROJECT 04</span>
+                        <span class="project-status status-planned"><i class="far fa-clock"></i> Planned</span>
+                    </div>
+                    <h3 class="project-card-title">Site-to-Site VPN Infrastructure</h3>
+                    <p class="project-card-desc">
+                        Structured rebuild and full PoC release of an encrypted branch-to-HQ WAN tunneling lab over IPsec (IKEv1/IKEv2, Phase 1/2 cryptographic peers, GRE over IPsec), NAT-T traversal, and encrypted traffic packet verification.
+                    </p>
+                    <div class="project-tags">
+                        <span>IPsec IKEv1/IKEv2</span>
+                        <span>GRE Tunneling</span>
+                        <span>Crypto Policies</span>
+                        <span>Troubleshooting</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <span class="project-note"><i class="fas fa-rotate"></i> Hands-on lab completed earlier; clean PoC rebuild planned</span>
+                    </div>
+                </article>
+
+                <!-- Project 05 -->
+                <article class="project-card glass-card">
+                    <div class="project-meta-row">
+                        <span class="project-index">PROJECT 05</span>
+                        <span class="project-status status-planned"><i class="far fa-clock"></i> Planned</span>
+                    </div>
+                    <h3 class="project-card-title">NOC Operations &amp; Network Troubleshooting Lab</h3>
+                    <p class="project-card-desc">
+                        End-to-end Network Operations monitoring and incident-response lab combining centralized Syslog &amp; SNMP telemetry, Netwatch failover checks, Wireshark deep packet diagnostics, and L1–L7 fault isolation playbooks.
+                    </p>
+                    <div class="project-tags">
+                        <span>NOC Monitoring</span>
+                        <span>Syslog &amp; SNMP</span>
+                        <span>Wireshark PCAP</span>
+                        <span>L1–L7 Fault Isolation</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <span class="project-note"><i class="fas fa-list-check"></i> Planned operational playbooks &amp; lab</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credentials Section (Certifications & Education) -->
+    <section class="section credentials" id="credentials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// VERIFIED CREDENTIALS & ACADEMICS</span>
+                <h2 class="section-title">Certifications & Education</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Certifications Block (Arranged 2026 to 2024) -->
+            <h3 class="subsection-heading"><i class="fas fa-certificate"></i> Professional Certifications</h3>
+            <div class="cert-grid">
+                
+                <!-- Cert 1: MikroTik MTCNA (2026) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">MikroTik</span>
+                        <span class="cert-year">2026</span>
+                    </div>
+                    <h4 class="cert-name">MikroTik Certified Network Associate (MTCNA)</h4>
+                    <p class="cert-desc">
+                        Core foundation certification covering RouterOS administration and network operations. In-depth training on IPv4/IPv6 subnetting, static routing, DHCP server/client deployment, firewall NAT (masquerade &amp; port forwarding), connection tracking, simple queues QoS bandwidth management, bridging, wireless networking, and live network diagnostic tools.
+                    </p>
+                    <div class="cert-tags">
+                        <span>RouterOS Administration</span>
+                        <span>Firewall Filter &amp; NAT</span>
+                        <span>DHCP &amp; Subnetting</span>
+                        <span>Bandwidth Queues (QoS)</span>
+                        <span>Network Diagnostics</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/Nafis-MTCNA.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View MTCNA Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 2: MikroTik MTCRE (2026) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">MikroTik</span>
+                        <span class="cert-year">2026</span>
+                    </div>
+                    <h4 class="cert-name">MikroTik Certified Routing Engineer (MTCRE)</h4>
+                    <p class="cert-desc">
+                        Advanced routing and enterprise traffic engineering certification. Covers static route metrics and check-gateway failover, multi-area OSPF (v2/v3, DR/BDR election, virtual links, area summarization, route redistribution), Policy-Based Routing (PBR with routing marks), point-to-point addressing, and advanced VPN tunneling (EoIP, IPIP, GRE, and VLAN routing).
+                    </p>
+                    <div class="cert-tags">
+                        <span>OSPF Multi-Area</span>
+                        <span>Policy Routing (PBR)</span>
+                        <span>EoIP &amp; GRE Tunnels</span>
+                        <span>Route Redistribution</span>
+                        <span>VLAN Switching</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/Nafis-MTCRE.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View MTCRE Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 3: MikroTik MTCSE (2026) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">MikroTik</span>
+                        <span class="cert-year">2026 (Latest)</span>
+                    </div>
+                    <h4 class="cert-name">MikroTik Certified Security Engineer (MTCSE)</h4>
+                    <p class="cert-desc">
+                        Advanced RouterOS network security engineering focusing on defense-in-depth architecture. Covers router hardening, attacks mitigation (SYN floods, port scanning, brute-force defense via port knocking &amp; tarpit), deep firewall packet filtering, raw tables, and IPsec cryptography (IKEv1/IKEv2, AH/ESP, hardware encryption, and secure site-to-site VPN tunnels).
+                    </p>
+                    <div class="cert-tags">
+                        <span>RouterOS Hardening</span>
+                        <span>Firewall &amp; Raw Tables</span>
+                        <span>IPsec &amp; Cryptography</span>
+                        <span>DDoS &amp; Attack Mitigation</span>
+                        <span>Port Knocking &amp; Tarpit</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/Nafis-MTCSE.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View MTCSE Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 4: Level 4 (2026) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">NSDA / BTEB</span>
+                        <span class="cert-year">2026</span>
+                    </div>
+                    <h4 class="cert-name">IT Support Service Level-4</h4>
+                    <p class="cert-desc">
+                        Advanced IT support and networking training covering SOHO setup, network troubleshooting, routing (Static, Default, RIP, OSPF, Multi-Area OSPF, EIGRP, BGP, Redistribution), VLANs, ACLs, and Palo Alto firewall configuration.
+                    </p>
+                    <div class="cert-tags">
+                        <span>Network Troubleshooting</span>
+                        <span>Routing & Switching</span>
+                        <span>VLAN & ACL</span>
+                        <span>Palo Alto Firewall</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/Certificate L4_Md. Nafis Hasan Rakib.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View Level-4 Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 2: Level 3 (2026) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">NSDA / BTEB</span>
+                        <span class="cert-year">2026</span>
+                    </div>
+                    <h4 class="cert-name">IT Support Service Level-3</h4>
+                    <p class="cert-desc">
+                        Foundational IT support training covering PC hardware and software troubleshooting, Windows installation and configuration, OS backup and recovery, file and print sharing, and physical network support.
+                    </p>
+                    <div class="cert-tags">
+                        <span>PC Hardware & Assembly</span>
+                        <span>Windows Support & Backup</span>
+                        <span>File & Print Sharing</span>
+                        <span>Physical Networking</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/Certificate L3_Md. Nafis Hasan Rakib.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View Level-3 Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 3: CNSP (2025) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">SecOps Group</span>
+                        <span class="cert-year">2025</span>
+                    </div>
+                    <h4 class="cert-name">Certified Network Security Practitioner (CNSP)</h4>
+                    <p class="cert-desc">
+                        Comprehensive certification covering core network security principles, practical implementation of firewall policies, IDS/IPS defense, and securing enterprise network infrastructure.
+                    </p>
+                    <div class="cert-tags">
+                        <span>Network Security</span>
+                        <span>Firewall Management</span>
+                        <span>IDS/IPS Defense</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/CNSP.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View Verified Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 4: EHP (2025) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">Byte Capsule</span>
+                        <span class="cert-year">2025</span>
+                    </div>
+                    <h4 class="cert-name">Ethical Hacking for Professionals (EHP)</h4>
+                    <p class="cert-desc">
+                        Advanced hands-on red teaming course covering Active Directory exploitation, professional penetration testing workflows, and client report generation.
+                    </p>
+                    <div class="cert-tags">
+                        <span>Active Directory Exploitation</span>
+                        <span>Red Teaming</span>
+                        <span>Pentest Reporting</span>
+                        <span>Web Security</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/EHP.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View Verified Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 5: EHE (2024) -->
+                <div class="cert-card glass-card">
+                    <div class="cert-badge-header">
+                        <span class="cert-issuer">Byte Capsule</span>
+                        <span class="cert-year">2024</span>
+                    </div>
+                    <h4 class="cert-name">Ethical Hacking Essentials (EHE)</h4>
+                    <p class="cert-desc">
+                        Foundational ethical hacking course focusing on footprinting, reconnaissance, port scanning, enumeration, and web application security fundamentals.
+                    </p>
+                    <div class="cert-tags">
+                        <span>Reconnaissance</span>
+                        <span>Port Scanning</span>
+                        <span>Web App Security Basics</span>
+                    </div>
+                    <div class="cert-action">
+                        <a href="assets/EHE.pdf" target="_blank" class="btn btn-sm btn-outline">
+                            <i class="fas fa-file-pdf"></i> View Verified Certificate PDF
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Academic Journey Block -->
+            <h3 class="subsection-heading mt-6"><i class="fas fa-graduation-cap"></i> Academic Qualifications</h3>
+            <div class="edu-grid">
+                <div class="edu-card glass-card">
+                    <div class="edu-badge-header">
+                        <span class="edu-institution"><i class="fas fa-university"></i> Jessore Govt. Polytechnic Institute</span>
+                        <span class="edu-year">2023 - 2026</span>
+                    </div>
+                    <div class="edu-degree-header">
+                        <h4>Diploma in Engineering (Computer Science & Engineering)</h4>
+                        <span class="gpa-badge">CGPA: 3.69</span>
+                    </div>
+                    <p class="edu-details">
+                        Pursuing a Diploma in CSE with hands-on coursework in computer networking, data communications, data structures, programming, and web development.
+                    </p>
+                </div>
+
+                <div class="edu-card glass-card">
+                    <div class="edu-badge-header">
+                        <span class="edu-institution"><i class="fas fa-school"></i> Jessore Govt. Technical School & College</span>
+                        <span class="edu-year">2020 - 2022</span>
+                    </div>
+                    <div class="edu-degree-header">
+                        <h4>Secondary School Certificate (Electronics)</h4>
+                        <span class="gpa-badge">GPA: 4.83</span>
+                    </div>
+                    <p class="edu-details">
+                        Completed secondary education in the Electronics trade, building foundational knowledge in electrical principles, circuitry, and hardware maintenance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">// INITIATE CONTACT</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-divider"></div>
+                <p class="section-intro">Interested in networking architecture, pentesting, security assessments, or collaboration? Reach out directly.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Info Cards -->
+                <div class="contact-info-column">
+                    <div class="contact-info-card glass-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-detail">
+                            <span class="detail-label">Email Address</span>
+                            <a href="mailto:pentester.nafishasan@gmail.com" class="detail-value">pentester.nafishasan@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card glass-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-detail">
+                            <span class="detail-label">Phone & WhatsApp</span>
+                            <a href="tel:+8801760159394" class="detail-value">+880 1760 159394</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card glass-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-detail">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Jessore, Bangladesh - 7400</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card glass-card">
+                    <h3 class="form-title"><i class="fas fa-paper-plane"></i> Send a Direct Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" enterkeyhint="next" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required enterkeyhint="send" placeholder="Briefly describe your project, networking requirement, or inquiry..."></textarea>
+                        </div>
+                        <div class="h-captcha-container">
+                            <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+                        </div>
+                        <div class="plume__seat" id="transmitSeat">
+                            <button type="submit" class="btn btn-primary btn-block plume__btn" id="transmitBtn">
+                                <span class="plume__face" aria-hidden="true"></span>
+                                <span class="plume__words">
+                                    <span class="plume__word plume__word--idle"><i class="fas fa-paper-plane"></i> Transmit Message</span>
+                                    <span class="plume__word plume__word--sent" aria-hidden="true"><i class="fas fa-check"></i> Message Sent</span>
+                                </span>
+                            </button>
+                            <svg class="plume__plane" id="transmitPlaneSvg" viewBox="0 0 1 1" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="plumeSeatClip">
+                                        <rect id="plumeClipRect" x="-260" y="-24" width="520" height="48" rx="24" ry="24"></rect>
+                                    </clipPath>
+                                    <linearGradient id="plumeTrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+                                        <stop offset="55%" stop-color="#d6ff3d" stop-opacity="0.5"/>
+                                        <stop offset="100%" stop-color="#e8ff70" stop-opacity="0.9"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="plume__trail" id="plumeTrail" d="" fill="none" stroke="url(#plumeTrailGrad)"/>
+                                <g class="plume__mesh" id="plumeMesh" clip-path="url(#plumeSeatClip)">
+                                    <polygon class="plume__facet" id="plumeFacet0"/>
+                                    <polygon class="plume__facet" id="plumeFacet1"/>
+                                    <polygon class="plume__facet" id="plumeFacet2"/>
+                                    <polygon class="plume__facet" id="plumeFacet3"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Hotel Network Architecture Modal -->
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+        <div class="project-modal-backdrop" id="projectModalBackdrop"></div>
+        <div class="project-modal-dialog glass-card">
+            <div class="project-modal-header">
+                <div>
+                    <span class="project-index">PROJECT 01 ARCHITECTURE SPEC</span>
+                    <h3 id="projectModalTitle">Enterprise Hotel Network Infrastructure &amp; Multi-Floor VoIP</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeProjectModalBtn" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="project-modal-body">
+                <div class="modal-topology-frame">
+                    <img src="assets/hotel-topology.webp" alt="Enterprise Hotel Network Infrastructure full Cisco Packet Tracer topology" width="1024" height="526" loading="lazy" decoding="async" fetchpriority="low">
+                    <p class="modal-caption">Converged topology: 7 Cisco 2811/2901 Routers, 17 Catalyst 2950/2960 Switches, 16 Cisco 7960 IP Phones, Server Farm, IoT Surveillance &amp; Wireless APs.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Floor-by-Floor Functional Distribution</h4>
+                    <div class="matrix-scroll" tabindex="0" role="region" aria-label="Floor-by-floor functional distribution table">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr><th>Floor / Zone</th><th>Router</th><th>Switch Infrastructure</th><th>Endpoints &amp; Services</th><th>Subnet Scope</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-label="Floor / Zone">Core WAN</td><td data-label="Router"><code>COREBACKBONE</code></td><td data-label="Switches">Partial-Mesh WAN</td><td data-label="Endpoints">Central aggregator connecting all 6 branch routers</td><td data-label="Subnet"><code>10.0.0.0/30 – 10.0.0.36/30</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Floor 1</td><td data-label="Router"><code>Router2(3)</code></td><td data-label="Switches">Switch0, 2, 4, 16</td><td data-label="Endpoints">Front Desk, Reception, IP Phones (Ext 101–103), Guest AP</td><td data-label="Subnet"><code>192.168.10.0/24 – 13.0/24</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Security</td><td data-label="Router"><code>Router2(3)(3)</code></td><td data-label="Switches">Switch1</td><td data-label="Endpoints">24/7 Monitoring Station, CCTV Console, Ext 201</td><td data-label="Subnet"><code>192.168.20.0/24</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Floor 2</td><td data-label="Router"><code>2ndFloor</code></td><td data-label="Switches">Switch12–15</td><td data-label="Endpoints">Guest Suites, Lounge PCs, IP Phones (Ext 301–304)</td><td data-label="Subnet"><code>192.168.30.0/24 – 33.0/24</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Floor 3</td><td data-label="Router"><code>Router2(1)</code></td><td data-label="Switches">Switch3, 5, 7</td><td data-label="Endpoints">Conference Rooms, IoT Sensors, IP Phones (Ext 401–403)</td><td data-label="Subnet"><code>192.168.40.0/24 – 42.0/24</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Floor 4</td><td data-label="Router"><code>Router2</code></td><td data-label="Switches">Switch8, 9, 10</td><td data-label="Endpoints">Executive Offices, Smart Surveillance, Ext 501–503</td><td data-label="Subnet"><code>192.168.50.0/24 – 52.0/24</code></td></tr>
+                                <tr><td data-label="Floor / Zone">Server Farm</td><td data-label="Router"><code>Router2(3)(2)</code></td><td data-label="Switches">Switch11, 17</td><td data-label="Endpoints">DNS, HTTP/Web, Syslog, Central Storage, Ext 601–602</td><td data-label="Subnet"><code>192.168.60.0/24</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="modal-two-col">
+                    <div class="modal-section">
+                        <h4>CME VoIP Dial-Peer Plan (SCCP / G.711)</h4>
+                        <div class="matrix-scroll" tabindex="0" role="region" aria-label="CME VoIP dial-peer plan table">
+                            <table class="matrix-table">
+                                <thead>
+                                    <tr><th>Zone</th><th>Extensions</th><th>Target / Pattern</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td data-label="Zone">Floor 1</td><td data-label="Extensions">101 – 103</td><td data-label="Target"><code>192.168.10.1</code> (<code>1..</code>)</td></tr>
+                                    <tr><td data-label="Zone">Security</td><td data-label="Extensions">201</td><td data-label="Target"><code>10.0.0.18</code> (<code>2..</code>)</td></tr>
+                                    <tr><td data-label="Zone">Floor 2</td><td data-label="Extensions">301 – 304</td><td data-label="Target"><code>10.0.0.2</code> (<code>3..</code>)</td></tr>
+                                    <tr><td data-label="Zone">Floor 3</td><td data-label="Extensions">401 – 403</td><td data-label="Target"><code>10.0.0.14</code> (<code>4..</code>)</td></tr>
+                                    <tr><td data-label="Zone">Floor 4</td><td data-label="Extensions">501 – 503</td><td data-label="Target"><code>10.0.0.10</code> (<code>5..</code>)</td></tr>
+                                    <tr><td data-label="Zone">Server Farm</td><td data-label="Extensions">601 – 602</td><td data-label="Target"><code>10.0.0.22</code> (<code>6..</code>)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h4>Security Hardening &amp; Extended ACLs</h4>
+                        <ul class="project-highlights">
+                            <li><i class="fas fa-shield-halved"></i> <strong><code>FILTER_SERVERFARM</code> (Fa0/0 out):</strong> Drops guest wireless (<code>192.168.13.0/24</code>, <code>31.0/24</code>, <code>41.0/24</code>) from reaching Server Farm (<code>192.168.60.0/24</code>); allows staff &amp; VoIP.</li>
+                            <li><i class="fas fa-video"></i> <strong><code>IOT_SURVEILLANCE_SECURITY</code> (Vlan1 out):</strong> Restricts Floor 4 CCTV &amp; sensors (<code>192.168.52.0/24</code>) strictly to Security Ops (<code>192.168.20.0/24</code>) &amp; Exec Admin (<code>192.168.50.0/24</code>).</li>
+                            <li><i class="fas fa-terminal"></i> <strong>Verification:</strong> Guest ping to <code>192.168.60.2</code> denied by ACL; Admin ping succeeds &amp; cross-floor VoIP call <code>101 → 501</code> verified over OSPF Area 0.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="brand-prefix">&gt;_</span> Nafis<span class="brand-highlight">PhantomX</span>
+            </div>
+            <p class="footer-copy">
+                &copy; 2026 - 2027 Md. Nafis Hasan Rakib. All Rights Reserved. Built with Modern Glassmorphism.
+            </p>
+            <div class="footer-socials">
+                <a href="https://github.com/Nafis-Hasan-Rakib" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/md-nafis-hasan-rakib/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/NafisPhantomX/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Floating Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JavaScript (Deferred; non-critical third-party & desktop fluid cursor loaded post-load in script.js) -->
+    <!-- Three.js 3D Library for Interactive Lanyard -->
+    <script defer src="assets/three.min.js"></script>
+    <script>
+      // Offline file:// protocol needs Base64 data bundles to avoid WebGL/canvas CORS taint; live web loads compact .webp directly
+      if (window.location.protocol === 'file:') {
+        document.write('<script src="assets/lanyard-textures.js?v=20261127_webp" defer><\/script>');
+        document.write('<script src="assets/halftone-data.js?v=20261127_webp" defer><\/script>');
+      }
+    </script>
+    <script defer src="lanyard.js?v=20261127_fast"></script>
+    <script defer src="script.js?v=20261205_vercel_api"></script>
+    <!-- React Bits GlowCursor WebGL Fluid Trail Canvas (Script injected post-load on fine pointer desktops only) -->
+    <canvas id="glow-cursor-canvas" class="glow-cursor__canvas"></canvas>
+</body>
+</html>
