@@ -972,6 +972,26 @@ document.addEventListener('DOMContentLoaded', () => {
             activeRafId = requestAnimationFrame(step);
         });
 
+        const captchaContainer = contactForm.querySelector('.h-captcha-container');
+        let requireCaptcha = true;
+
+        const syncCaptchaVisibility = (needed) => {
+            requireCaptcha = Boolean(needed);
+            if (captchaContainer) {
+                captchaContainer.hidden = !requireCaptcha;
+            }
+        };
+
+        // Check existing 4-week signed pass on load
+        fetch('/api/contact', { method: 'GET', headers: { 'Accept': 'application/json' } })
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+                if (data && typeof data.requireCaptcha === 'boolean') {
+                    syncCaptchaVisibility(data.requireCaptcha);
+                }
+            })
+            .catch(() => { /* Static preview fallback: keep default */ });
+
         contactForm.addEventListener('submit', async e => {
             e.preventDefault();
             if (isSubmitting) return;
@@ -983,9 +1003,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Client-side verification for hCaptcha
+            // Client-side verification for hCaptcha when required
             const hCaptchaResponse = contactForm.querySelector('[name="h-captcha-response"]')?.value;
-            if (!hCaptchaResponse) {
+            if (requireCaptcha && !hCaptchaResponse) {
                 statusBox.hidden = false;
                 statusBox.className = 'form-status error';
                 statusBox.textContent = 'Please complete the hCaptcha verification before transmitting your message.';
@@ -1049,8 +1069,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
                         window.hcaptcha.reset();
                     }
+                    if (typeof result.remainingFreeThisWeek === 'number') {
+                        syncCaptchaVisibility(result.remainingFreeThisWeek <= 0);
+                    }
                 } else {
                     console.error('Web3Forms submission failed:', result);
+                    if (result.requireCaptcha) {
+                        syncCaptchaVisibility(true);
+                    }
 
                     statusBox.classList.add('error');
                     statusBox.textContent =
