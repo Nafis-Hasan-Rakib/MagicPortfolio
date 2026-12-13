@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 | Page Not Found — Md. Nafis Hasan Rakib</title>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fira Code';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('assets/fonts/fira-code-latin.woff2') format('woff2');
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #050811;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+    canvas#stars404 {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glow {
+      position: fixed;
+      width: 46vw;
+      height: 46vw;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-a { top: -15%; left: -10%; background: radial-gradient(circle, rgba(56,189,248,0.35), transparent 70%); }
+    .glow-b { bottom: -15%; right: -10%; background: radial-gradient(circle, rgba(214,255,61,0.22), transparent 70%); }
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      padding: 44px 32px;
+            0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .code-404, .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <canvas id="stars404" aria-hidden="true"></canvas>
+  <main>
+    <section class="card" aria-labelledby="title404">
+      <div class="badge"><span class="dot"></span> ERR_404</div>
+      <div class="code-404" aria-hidden="true">404</div>
+      <h1 id="title404">Page Not Found</h1>
+      <div class="actions">
+        <a href="/" class="btn-home">&larr; Back to Portfolio</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const canvas = document.getElementById('stars404');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, stars = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: 120 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.4,
+          v: Math.random() * 0.35 + 0.1,
+          a: Math.random() * 0.6 + 0.3
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          if (!reduced) {
+            s.y -= s.v;
+            if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+          }
+          ctx.globalAlpha = s.a;
+          ctx.fillStyle = '#e2f1ff';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!reduced && !document.hidden) requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>
