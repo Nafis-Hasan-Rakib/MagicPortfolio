@@ -209,8 +209,6 @@ body {
     scroll-margin-top: 95px;
     position: relative;
     z-index: 1;
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 720px;
 }
 
 .mt-4 { margin-top: 1.5rem; }
