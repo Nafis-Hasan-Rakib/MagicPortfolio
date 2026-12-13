@@ -3107,6 +3107,10 @@ header.scrolled .nav-container {
     overflow: visible;
 }
 
+.h-captcha-container[hidden] {
+    display: none;
+}
+
 @media (max-width: 360px) {
     .h-captcha-container {
         margin-bottom: 16px;
